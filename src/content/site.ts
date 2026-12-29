@@ -13,7 +13,7 @@ export const site = {
     role: 'Mobile videographer & storyteller',
     /** ✎ TODO: add a city (e.g. "Lagos, Nigeria") if you want it shown. */
     location: 'Wherever the story takes me',
-    url: 'https://thecymer.vercel.app',
+    url: 'https://thecymer-portfolio.vercel.app',
   },
 
   /** The opening "light table". Notes are written in grease-pencil handwriting. */
