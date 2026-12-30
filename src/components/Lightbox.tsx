@@ -3,7 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Play } from 'lucide-react';
 import { Still } from './ui/Still';
 import { Hand, Pencil, Tape } from './ui/Pencil';
-import { categoryLabel, pad, posterOf, projects, site, type Project } from '@/content';
+import { categoryLabel, pad, posterOf, posterSrcSet, projects, site, type Project } from '@/content';
 import { useMediaQuery } from '@/lib/hooks';
 
 export type FromRect = { x: number; y: number; w: number; h: number; rotate: number };
@@ -209,7 +209,15 @@ function Slide({
         }`}
       >
         <span className="relative block aspect-[9/16] overflow-hidden bg-paper-3">
-          <Still src={posterOf(project, 520)} alt="" loading="eager" fallbackLabel={project.title} draggable={false} />
+          <Still
+            src={posterOf(project, 520)}
+            srcSet={posterSrcSet(project)}
+            sizes={`${Math.ceil(slot.w)}vw`}
+            alt=""
+            loading="eager"
+            fallbackLabel={project.title}
+            draggable={false}
+          />
         </span>
         <span className="label flex items-center justify-between py-[6%] text-[clamp(7px,0.6vw,10px)] text-ink/70">
           <span>{pad(index + 1)}</span>

@@ -6,7 +6,18 @@ export { site, whatsappLink } from './site';
 export { categories, projects };
 export type * from './types';
 
-export const posterOf = (p: Project, width = 800) => p.poster || autoPoster(p.video, width) || '';
+/** Local covers in /thumbnails come in two sizes: `<slug>.webp` (540w) and `<slug>-sm.webp` (270w). */
+const LOCAL_COVER = /^(\/thumbnails\/[\w-]+)\.webp$/;
+const smallCover = (src: string) => src.replace(LOCAL_COVER, '$1-sm.webp');
+
+export const posterOf = (p: Project, width = 800) => {
+  if (p.poster) return width <= 280 ? smallCover(p.poster) : p.poster;
+  return autoPoster(p.video, width) || '';
+};
+
+/** srcSet for a local cover, so phones can take the small one. Undefined for other posters. */
+export const posterSrcSet = (p: Project) =>
+  p.poster && LOCAL_COVER.test(p.poster) ? `${smallCover(p.poster)} 270w, ${p.poster} 540w` : undefined;
 
 export const categoryLabel = (id: CategoryId) => categories.find((c) => c.id === id)?.label ?? id;
 
